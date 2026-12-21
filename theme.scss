@@ -1,6 +1,307 @@
 /*-- scss:defaults --*/
-$primary: #c8102e;
-$secondary: #003366;
-$tertiary: #f5f5f5;
-$quaternary: #000000;
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
 
+// Ace's colours. Those marked !default can be overridden by theme-dark.scss
+$ace-red: #c8102e;
+$ace-navy: #003366;
+
+$primary: $ace-red;
+$secondary: $ace-navy;
+$link-color: $ace-red !default;
+
+$body-color: #272932 !default;
+$body-bg: #ffffff !default;
+
+$font-family-sans-serif: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$font-family-monospace: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+$line-height-base: 1.65;
+$headings-font-weight: 600;
+$border-radius: 8px;
+
+$navbar-bg: #ffffff !default;
+$navbar-fg: #272932 !default;
+$navbar-hl: $ace-red !default;
+$sidebar-bg: #fafafa !default;
+$sidebar-fg: #4b5563 !default;
+$sidebar-hl: $ace-red !default;
+$footer-bg: #ffffff !default;
+$footer-fg: #6b6b6b !default;
+
+/*-- scss:rules --*/
+:root {
+  --ace-border: #ececec;
+  --ace-surface: #f7f7f8;
+  --ace-muted: #6b6b6b;
+  --ace-accent-soft: rgba(200, 16, 46, 0.07);
+  --ace-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// ── Top bar ───────────────────────────────────────────────
+
+.navbar {
+  border-bottom: 1px solid var(--ace-border);
+  box-shadow: none;
+}
+
+.navbar-brand img {
+  max-height: 30px;
+}
+
+.navbar-title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+// ── Side menu ─────────────────────────────────────────────
+
+#quarto-sidebar {
+  border-right: 1px solid var(--ace-border);
+}
+
+.sidebar-navigation .sidebar-item .sidebar-link {
+  border-radius: 6px;
+  padding: 0.3rem 0.65rem;
+  transition: background-color 0.15s ease;
+}
+
+.sidebar-navigation .sidebar-item .sidebar-link:hover {
+  background: var(--ace-surface);
+}
+
+.sidebar-navigation .sidebar-item .sidebar-link.active {
+  background: var(--ace-accent-soft);
+  font-weight: 600;
+}
+
+// ── "On this page" ────────────────────────────────────────
+
+#TOC .nav-link,
+#quarto-margin-sidebar .nav-link {
+  color: var(--ace-muted);
+}
+
+#TOC .nav-link.active {
+  color: $primary;
+  font-weight: 500;
+}
+
+// ── Headings and text ─────────────────────────────────────
+
+h1.title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.subtitle {
+  color: var(--ace-muted);
+  font-weight: 400;
+}
+
+h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.015em;
+  margin-top: 2.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--ace-border);
+  border-bottom: none;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin-top: 1.75rem;
+}
+
+h4 {
+  font-size: 1rem;
+  margin-top: 1.5rem;
+}
+
+// a section's first heading needs no rule above it
+#title-block-header + section h2:first-child,
+main > section:first-of-type > h2:first-child {
+  border-top: none;
+  margin-top: 1rem;
+  padding-top: 0;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+// ── Screenshots ───────────────────────────────────────────
+
+main img,
+.figure img,
+.quarto-figure img {
+  border: 1px solid var(--ace-border);
+  border-radius: 10px;
+  box-shadow: var(--ace-shadow);
+}
+
+.navbar img,
+.help-card img {
+  border: none;
+  box-shadow: none;
+}
+
+.quarto-figure {
+  margin: 1.5rem 0;
+}
+
+// ── Inline code (e.g. `Enter`, `date`) ────────────────────
+
+code:not(pre code) {
+  background: var(--ace-surface);
+  border: 1px solid var(--ace-border);
+  border-radius: 5px;
+  padding: 0.1em 0.4em;
+  font-size: 0.875em;
+  color: inherit;
+}
+
+// ── Callouts ──────────────────────────────────────────────
+
+.callout {
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.callout.callout-style-simple {
+  background: var(--ace-surface);
+  padding: 0.85rem 1.1rem;
+}
+
+// ── Tables ────────────────────────────────────────────────
+
+main table {
+  border: 1px solid var(--ace-border);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 0.925rem;
+}
+
+main table thead th {
+  background: var(--ace-surface);
+  font-weight: 600;
+  border-bottom: 1px solid var(--ace-border);
+}
+
+main table td,
+main table th {
+  padding: 0.6rem 0.85rem;
+  vertical-align: top;
+  border-color: var(--ace-border);
+}
+
+main table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+// ── Tabs ──────────────────────────────────────────────────
+
+.panel-tabset .nav-tabs {
+  border-bottom: 1px solid var(--ace-border);
+  gap: 0.25rem;
+}
+
+.panel-tabset .nav-tabs .nav-link {
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--ace-muted);
+  font-weight: 500;
+  background: transparent;
+}
+
+.panel-tabset .nav-tabs .nav-link:hover {
+  color: var(--bs-body-color);
+}
+
+.panel-tabset .nav-tabs .nav-link.active {
+  color: $primary;
+  border-bottom-color: $primary;
+  background: transparent;
+}
+
+.panel-tabset .tab-content {
+  border: none;
+  padding: 1.25rem 0 0;
+}
+
+// ── Expanding items (e.g. what each filter means) ─────────
+
+main details {
+  border: 1px solid var(--ace-border);
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  margin-bottom: 0.5rem;
+  transition: background-color 0.15s ease;
+}
+
+main details[open] {
+  background: var(--ace-surface);
+}
+
+main details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+main details[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+// ── Cards on the landing pages ────────────────────────────
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.help-card {
+  position: relative;
+  border: 1px solid var(--ace-border);
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.help-card:hover {
+  border-color: $primary;
+  box-shadow: var(--ace-shadow);
+  transform: translateY(-2px);
+}
+
+.help-card p {
+  margin: 0;
+  color: var(--ace-muted);
+  font-size: 0.925rem;
+}
+
+.help-card p:first-child {
+  margin-bottom: 0.3rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.help-card a {
+  color: var(--bs-body-color);
+  text-decoration: none;
+}
+
+// the whole card is the link
+.help-card a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}

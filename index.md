@@ -1,8 +1,16 @@
 ---
 title: Ace Help
+subtitle: Guides for Ace Constructions' apps.
 sidebar: false
+toc: false
 ---
 
-Choose a product:
+::: {.card-grid}
 
-- [FireVerify](fireverify/index.md): inspections, reports and certificates
+::: {.help-card}
+[FireVerify](fireverify/index.md)
+
+Inspections, reports and certificates for your fire doors.
+:::
+
+:::

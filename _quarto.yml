@@ -8,8 +8,11 @@ website:
   title: "Ace Certificate Help"
   site-url: https://help.acecloud.cc
   favicon: assets/ace-logo-sq_icon.svg
-  search: true
+  search:
+    location: navbar
+    type: overlay
   page-navigation: true
+  back-to-top-navigation: true
   navbar:
     logo: assets/ace-logo-115x86.png
     left:
@@ -19,10 +22,21 @@ website:
     - id: fireverify
       title: FireVerify
       style: docked
-      contents: 
+      contents:
         - auto: fireverify
+  page-footer:
+    left: "© Ace Constructions"
+    right:
+      - text: Open FireVerify
+        href: https://fv.acecloud.cc
 
 format:
   html:
-    theme: [cosmo, theme.scss]
+    theme:
+      light: [cosmo, theme.scss]
+      dark: [cosmo, theme.scss, theme-dark.scss]
     toc: true
+    toc-title: On this page
+    toc-depth: 3
+    smooth-scroll: true
+    link-external-newwindow: true

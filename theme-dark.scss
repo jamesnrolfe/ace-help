@@ -1,0 +1,35 @@
+/*-- scss:defaults --*/
+// on top of theme.scss: the same site, dark
+$ace-red-light: #ef4f68;
+
+$link-color: $ace-red-light;
+$body-color: #f2ece9;
+$body-bg: #151515;
+
+$navbar-bg: #151515;
+$navbar-fg: #f2ece9;
+$navbar-hl: $ace-red-light;
+$sidebar-bg: #181818;
+$sidebar-fg: #b8b8b8;
+$sidebar-hl: $ace-red-light;
+$footer-bg: #151515;
+$footer-fg: #a3a3a3;
+
+/*-- scss:rules --*/
+:root {
+  --ace-border: rgba(231, 236, 239, 0.09);
+  --ace-surface: #1d1d1d;
+  --ace-muted: #a3a3a3;
+  --ace-accent-soft: rgba(239, 79, 104, 0.12);
+  --ace-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+#TOC .nav-link.active,
+.panel-tabset .nav-tabs .nav-link.active {
+  color: $ace-red-light;
+  border-bottom-color: $ace-red-light;
+}
+
+.help-card:hover {
+  border-color: $ace-red-light;
+}
