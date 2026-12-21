@@ -5,7 +5,7 @@ order: 2
 
 ## First Sign in
 
-Sign in is through the microsoft account that you used to get to the Team. The first time, you may be challenged to sign in with this account. You can agree to this, as you are only authenticating yourself with Microsoft.
+Sign in is through the Microsoft account that you used to get to the Team. The first time, you may be challenged to sign in with this account. You can agree to this, as you are only authenticating yourself with Microsoft.
 
 ## What if my email is not recognised
 
