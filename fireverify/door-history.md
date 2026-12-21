@@ -49,8 +49,6 @@ The report shows the details of that inspection and the door, such as where the 
 
 Click the **☰** on a card and choose **Export PDF certificate** to download that inspection's certificate. See [Export PDF certificates](exporting.md#export-pdf).
 
-> **Image placeholder:** one inspection card with its **☰** menu open, showing **Export PDF certificate**.
-
 ::: {.callout-note appearance="simple"}
 On the admin site, the same menu also has **Copy Link**, and **Open in OneTrace** for inspections recorded in OneTrace.
 :::
